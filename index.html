@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy 3-Month Anniversary!</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* --- === NEW THEME: Dreamy Twilight === --- */
+        :root {
+            --bg-gradient: linear-gradient(170deg, #1d2b4f, #4f3b78);
+            /* Deep blue to lavender */
+            --text-color: #f0f0f0;
+            /* Soft white for text */
+            --heading-color: #ffffff;
+            /* Bright white for main headings */
+            --accent-gold: #f7d994;
+            /* Soft gold for accents */
+            --accent-silver: #c0c0c0;
+            /* Elegant silver */
+            --card-bg: rgba(0, 0, 0, 0.2);
+            /* Frosted glass background */
+            --button-color1: #7b5fac;
+            /* Lavender button */
+            --button-color2: #c06c84;
+            /* Rose button */
+        }
+
+        /* --- General Styles --- */
+        body {
+            background: var(--bg-gradient);
+            font-family: 'Garamond', 'serif';
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            /* Prevent horizontal scroll on body */
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header_text {
+            font-size: 3em;
+            color: var(--heading-color);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px auto;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        h2 {
+            color: var(--accent-gold);
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        p,
+        ul {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            display: inline-block;
+        }
+
+        ul li::before {
+            content: "✨ ";
+        }
+
+        strong {
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* --- Interactive Section --- */
+        .gif_container {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .gif_container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .gif_container h2 {
+            color: var(--accent-gold);
+        }
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            font-size: 1.5em;
+            padding: 12px 30px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .yes-button {
+            background-color: var(--button-color1);
+        }
+
+        .no-button {
+            background-color: var(--button-color2);
+        }
+
+        /* --- Photo Gallery Styles --- */
+        .photo-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .gallery-photo {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 10px;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            object-fit: cover;
+            aspect-ratio: 1/1;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-photo:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* --- Animations & Responsive Design --- */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- NEW: Twinkling Stars Background --- */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header_text {
+                font-size: 2.2em;
+            }
+
+            .container {
+                padding: 20px 10px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars" id="stars-container"></div>
+
+    <div class="container">
+        <h1 class="header_text">💖 Happy 3-Month Anniversary, Disha 💖</h1>
+
+        <div class="section">
+            <h2>📅 Since: 14th May 2025</h2>
+            <p>Three months. A whole quarter of a year has passed, ane badha divas mane ek nava પ્રકરણ jeva lage 6. ane
+                apdu je connection 6 e vadhare ne vadhare strong thatu jay 6. ❤️</p>
+        </div>
+        <div class="section">
+            <h2>તારા માટે... (For You...)</h2>
+            <p class="shayari">
+                "તારા વિનાની સાંજ પણ સાંજ ક્યાં લાગે છે,<br>
+                જાણે ચંદ્ર વિનાનું આકાશ લાગે છે."
+            </p>
+        </div>
+        <div class="section">
+            <h2>✨ What This Month Means to Me</h2>
+            <p>This past month, I've realized how much peace and comfort ☺️ your presence brings to my life. From your
+                good morning texts to our late-night talks, every moment is a treasure.</p>
+            <ul>
+                <li>Apde banne thaki avya hoie 6iye pan to pan apde ek bija jode rate🌃 vat kariye 6iye🥰.</li>
+                <li>Amuk var taru (Ovvvvvv) mane ek dam Happy💞 feel karave 6.</li>
+                <li>Apde bhale sathe nathi hota pan je apde call chalu rakhine suie 6iye ena lidhe mane sari ung😴 ave
+                    6.em thay 6 ke tu mara sathe j 6.</li>
+                <li>Ane mane em thay mari jode vat karva mate tu 6 etle maro divas bani😀😃 jay 6.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>📸 Some of Our Favorite Moments</h2>
+            <p>હું જેટલી વાર આ ફોટા જોઉં, એટલી વાર મને ખુશી થાય છે.</p>
+            <div class="photo-gallery">
+                <img src="both.jpg" alt="A favorite memory of us" class="gallery-photo">
+                <img src="both2.jpg" alt="Another great memory" class="gallery-photo">
+                <img src="both3.jpg" alt="And another one" class="gallery-photo">
+            </div>
+        </div>
+
+        <div class="section">
+            <div id="question-wrapper">
+                <h2>So, I have a question for you...</h2>
+                <p>As we celebrate these amazing three months, are you ready for our next chapter?</p>
+                <div class="buttons">
+                    <button class="btn yes-button" onclick="handleYesClick()">Yes! 🥰</button>
+                    <button class="btn no-button" onclick="handleYesClick()">Of course, Yes! 😉</button>
+                </div>
+            </div>
+
+            <div class="gif_container" id="gifContainer">
+                <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNTdpdDk4YW9icmtndnB1YWN2NTMzOXJrNmJycWN2amswazhkeWxqYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/po3NDGWuAE33qmWqe3/giphy.gif"
+                    alt="Cute animated bears celebrating">
+                <h2>Yay! Here's to many more months of memories, laughter, and love! 🥂💫</h2>
+            </div>
+        </div>
+        <div class="section">
+            <h2>For My Imperfect Moments...</h2>
+            <p style="font-style: italic; text-align: center;">
+                "I know I'm not always perfect. Amuk vaar hu kaam mathi thaki ne avu chhu, or sometimes I don't have the
+                right words to say. Pan e badha time ma, you have always been patient and understanding."
+            </p>
+            <p style="text-align: center;">
+                "So for all my small mistakes and imperfect moments, I'm sorry. And thank you for always loving me for
+                who I am. It means everything to me."
+            </p>
+        </div>
+        <div class="section">
+            <h2>Thank You for Your Grace</h2>
+            <p>
+                "This is my small way of saying thank you. Thank you for your patience when I'm difficult. Thank you for
+                your forgiveness when we argue (Apde bhale jagda karie pan pachhi ek thai jaie 6iye). Thank you for
+                seeing the best in me, even when I'm at my worst."
+            </p>
+            <p>
+                "You make me want to be a better person, Disha. Your grace and love are the best gifts I have ever
+                received."
+            </p>
+        </div>
+        <div class="section">
+            <h2>💌 With All My Love,</h2>
+            <p>
+                Three months down, a lifetime to go. Thank you for being you, Disha.<br /><br />
+                હંમેશા તારો જ,<br />
+                <strong>તારો શિલુ 💚</strong>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // --- SCRIPT FOR STARS AND CONFETTI ---
+
+        // Create twinkling stars
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+
+            // === EDITED THIS LINE FOR BIGGER STARS ===
+            const size = Math.random() * 3 + 2; // Stars will now be 2px to 5px
+
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            star.style.animationDelay = `${Math.random() * 2}s`;
+            starsContainer.appendChild(star);
+        }
+
+        // Handle the "Yes" click
+        function handleYesClick() {
+            // BUG FIX: Hide the wrapper div, not the whole section
+            document.getElementById('question-wrapper').style.display = 'none';
+
+            // Trigger the confetti
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 10 };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            const interval = setInterval(function () {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                const particleCount = 50 * (timeLeft / duration);
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+            }, 250);
+
+            // Show the celebratory GIF after a short delay
+            setTimeout(() => {
+                document.getElementById('gifContainer').style.display = 'block';
+            }, 500);
+        }
+    </script>
+
+</body>
+
+</html>
